@@ -15,9 +15,9 @@ def seed_admin():
     try:
         if not db.query(models.User).filter(models.User.role == "ADMIN").first():
             db.add(models.User(
-                email=os.getenv("ADMIN_EMAIL", "admin@helpdesk.com"),
+                email=os.getenv("ADMIN_EMAIL", "example@helpdesk.com"),
                 full_name="IT Admin",
-                hashed_password=hash_password(os.getenv("ADMIN_PASSWORD", "Admin$3rv3r001")),
+                hashed_password=hash_password(os.getenv("ADMIN_PASSWORD", "PASSWORD_HERE")),
                 role="ADMIN"))
             db.commit()
     finally:
@@ -162,7 +162,7 @@ async def lifespan(_: FastAPI):
 # Addresses of the website that may talk to this server. Set ALLOWED_ORIGINS to a
 # comma-separated list for deployment, e.g. "http://helpdesk.mycompany.com".
 ALLOWED_ORIGINS = [o.strip() for o in os.getenv(
-    "ALLOWED_ORIGINS", "http://192.168.5.249:5080,http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()]
+    "ALLOWED_ORIGINS", "http://IP-ADDRESS-HERE,http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()]
 
 _docs_off = os.getenv("DISABLE_DOCS") == "1"  # set DISABLE_DOCS=1 on the real server
 app = FastAPI(title="IT Helpdesk API", version="1.0.0", lifespan=lifespan,
