@@ -5,7 +5,7 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 # PostgreSQL example: postgresql://user:pass@localhost:5432/helpdesk
 # Defaults to a local SQLite file so the app runs with zero setup.
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:Admin$3rv3r001@localhost:5432/Helpdesk")
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://USER_HERE:DB_PASSWORD_HERE@localhost:5432/DB_NAME_HERE")
 
 if DATABASE_URL.startswith("sqlite"):
     connect_args = {"check_same_thread": False}
