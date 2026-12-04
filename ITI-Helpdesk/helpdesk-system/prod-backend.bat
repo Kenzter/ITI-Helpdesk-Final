@@ -6,7 +6,7 @@ rem Generate a random secret key if not already configured
 for /f "delims=" %%K in ('python -c "import secrets; print(secrets.token_hex(32))"') do set "SECRET_KEY=%%K"
 
 rem Configure allowed frontend origins
-set "ALLOWED_ORIGINS=http://192.168.5.249:5080,http://ITI-HelpDesk"
+set "ALLOWED_ORIGINS=http://IP_ADDRESS,http://ADDRESS_NAME"
 set "DISABLE_DOCS=1"
 
 rem Check backend folder
